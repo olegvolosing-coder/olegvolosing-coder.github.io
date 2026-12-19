@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17151d" />
+  <title>Для Вики ✦</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%2317151d'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='54' font-family='Georgia' fill='%23eee7dc'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="orb orb-one" aria-hidden="true"></div>
+      <div class="orb orb-two" aria-hidden="true"></div>
+
+      <nav class="topbar" aria-label="Навигация">
+        <a class="mark" href="#top" aria-label="Наверх">V</a>
+        <button class="sound" id="soundBtn" type="button" aria-label="Включить музыку">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="soundLabel">музыка</span>
+        </button>
+      </nav>
+
+      <div class="hero-content" id="top">
+        <p class="eyebrow"><span></span>маленькая вселенная</p>
+        <h1 id="hero-title">Вика<span>, ты — чудо</span></h1>
+        <p class="lead">Этот сайт собран из тёплых моментов, тихого счастья и той особенной искорки, которая есть только в тебе.</p>
+        <button class="primary" id="openLetter" type="button">
+          <span>Открыть письмо</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="portrait" aria-label="Стилизованный портрет">
+        <div class="portrait-frame">
+          <div class="moon"></div>
+          <div class="flower flower-a"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="flower flower-b"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="silhouette"><div class="head"></div><div class="hair"></div><div class="neck"></div><div class="dress"></div></div>
+          <span class="spark s1">✦</span><span class="spark s2">·</span><span class="spark s3">✧</span>
+        </div>
+        <p>for my favorite person</p>
+      </div>
+
+      <a class="scroll" href="#letter" aria-label="Прокрутить вниз"><span></span>листай ниже</a>
+    </section>
+
+    <section class="letter" id="letter">
+      <div class="section-number">01</div>
+      <article>
+        <p class="kicker">немного о тебе</p>
+        <h2>В твоём присутствии мир становится <em>мягче</em>.</h2>
+        <div class="letter-grid">
+          <p>Ты умеешь делать обычные дни особенными — одной улыбкой, одним взглядом или коротким «как дела».</p>
+          <p>Пусть рядом с тобой всегда будет больше света, поддержки и людей, которые ценят тебя такой, какая ты есть.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="qualities">
+      <div class="section-number">02</div>
+      <p class="kicker">то, что я ценю</p>
+      <div class="quality-list">
+        <button type="button"><span>01</span><strong>Твоя улыбка</strong><i>↗</i></button>
+        <button type="button"><span>02</span><strong>Твоя душа</strong><i>↗</i></button>
+        <button type="button"><span>03</span><strong>Твоя искренность</strong><i>↗</i></button>
+      </div>
+    </section>
+
+    <section class="wish">
+      <div class="wish-card">
+        <p class="kicker">на эту и все следующие даты</p>
+        <h2>Желаю тебе оставаться собой, мечтать смело и <em>быть счастливой</em>.</h2>
+        <div class="seal" aria-label="Печать с буквой В">В</div>
+      </div>
+    </section>
+
+    <section class="finale">
+      <canvas id="hearts" aria-hidden="true"></canvas>
+      <p>с любовью</p>
+      <h2>Твоя Вика</h2>
+      <button class="heart-button" id="heartButton" type="button" aria-label="Отправить любовь"><span>♥</span></button>
+      <div id="loveText" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+    <div class="modal-content">
+      <span class="modal-label">для тебя</span>
+      <h2 id="modalTitle">Вика,</h2>
+      <p>ты — тот редкий человек, рядом с которым хочется остановить время и просто улыбаться.<br><br>Спасибо, что ты есть.</p>
+      <span class="modal-sign">♡</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
