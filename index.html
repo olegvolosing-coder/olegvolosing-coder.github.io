@@ -1,103 +1,1097 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#17151d" />
-  <title>Для Вики ✦</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%2317151d'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='54' font-family='Georgia' fill='%23eee7dc'%3EV%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vika ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff9f6;
+  color: #50333e;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+  color: #98566c;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: #684653;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: #c98799;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 110px 20px 70px;
+  position: relative;
+  background:
+    linear-gradient(rgba(255,249,246,.35),rgba(255,249,246,.72)),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800') center/cover;
+}
+
+.hero-content {
+  animation: appear 1.5s ease both;
+}
+
+.eyebrow {
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: #854b60;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(90px,17vw,180px);
+  font-weight: 500;
+  line-height: .9;
+  color: #965366;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(32px,5vw,52px);
+  color: #985b70;
+  margin: 28px 0;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #65434e;
+  line-height: 2;
+  font-weight: 500;
+}
+
+.main-btn {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 17px 36px;
+  border: 1px solid #bd8998;
+  color: #854d60;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: .4s;
+  background: rgba(255,255,255,.7);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main-btn:hover {
+  background: #bd8998;
+  color: white;
+  transform: translateY(-4px);
+}
+
+.scroll {
+  position: absolute;
+  bottom: 25px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #65434e;
+  font-weight: 600;
+}
+
+section {
+  padding: 115px 8%;
+}
+
+.section-label {
+  text-align: center;
+  color: #985b70;
+  letter-spacing: 5px;
+  font-size: 9px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+  font-size: clamp(40px,7vw,65px);
+  font-weight: 500;
+  margin-bottom: 55px;
+  color: #583b45;
+}
+
+/* ПИСЬМО */
+
+.letter-section {
+  background: #f5e9e8;
+  text-align: center;
+}
+
+.envelope {
+  max-width: 520px;
+  margin: auto;
+  padding: 55px 35px;
+  background: #fffaf8;
+  border: 1px solid #ead4d4;
+  box-shadow: 0 25px 65px #9b68731c;
+  transition: .5s;
+}
+
+.envelope:hover {
+  transform: translateY(-7px);
+}
+
+.envelope-icon {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.envelope h3 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #a66c7b;
+  font-weight: 400;
+}
+
+.envelope p {
+  font-size: 11px;
+  color: #72545e;
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+/* ОКНО ПИСЬМА */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(39,23,31,.72);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .4s;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-window {
+  position: relative;
+  width: 100%;
+  max-width: 570px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 55px 45px;
+  background: #fffaf7;
+  border: 1px solid #e8cbd0;
+  box-shadow: 0 30px 100px rgba(0,0,0,.25);
+  transform: translateY(30px) scale(.96);
+  transition: .5s;
+  text-align: center;
+}
+
+.modal-overlay.active .modal-window {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #986274;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+.modal-decoration {
+  font-size: 42px;
+  color: #bd8495;
+}
+
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  color: #814b5e;
+  font-size: 48px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.modal-line {
+  width: 65px;
+  height: 1px;
+  background: #c995a2;
+  margin: 25px auto;
+}
+
+.modal-message {
+  text-align: left;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.8;
+  color: #503740;
+}
+
+.modal-message p {
+  margin-bottom: 20px;
+}
+
+.modal-signature {
+  text-align: right;
+  font-family: 'Great Vibes', cursive;
+  color: #985b70;
+  font-size: 31px;
+  margin-top: 30px;
+}
+
+/* КОМПЛИМЕНТЫ */
+
+.compliments {
+  background: #fffaf7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.card {
+  background: #f9eeee;
+  padding: 45px 25px;
+  text-align: center;
+  transition: .4s;
+  border: 1px solid #f0e2e1;
+}
+
+.card:nth-child(2) {
+  background: #f4e9e5;
+}
+
+.card:nth-child(3) {
+  background: #f7f0eb;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 35px #9b68731b;
+}
+
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  margin-bottom: 12px;
+  color: #65414d;
+}
+
+.card p {
+  font-size: 11px;
+  line-height: 2;
+  color: #70545c;
+  font-weight: 500;
+}
+
+/* КВЕСТ */
+
+.quest-section {
+  background: #f8eeec;
+  min-height: 750px;
+  text-align: center;
+}
+
+.quest-container {
+  max-width: 650px;
+  margin: auto;
+  padding: 45px 30px;
+  background: #fffaf7;
+  border: 1px solid #ead4d4;
+  box-shadow: 0 25px 60px #9b68731c;
+}
+
+.quest-progress {
+  height: 5px;
+  background: #f0dfe1;
+  border-radius: 10px;
+  margin-bottom: 35px;
+  overflow: hidden;
+}
+
+.quest-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #bd8998;
+  transition: .4s;
+}
+
+.quest-number {
+  color: #a56d7e;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.quest-question {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: #583b45;
+  margin-bottom: 35px;
+}
+
+.quest-answers {
+  display: grid;
+  gap: 13px;
+}
+
+.quest-answer {
+  width: 100%;
+  padding: 18px;
+  border: 1px solid #ead4d4;
+  background: #fff;
+  color: #65414d;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.quest-answer:hover:not(:disabled) {
+  background: #f5e5e7;
+  border-color: #c98799;
+  transform: translateY(-2px);
+}
+
+.quest-answer.selected {
+  background: #bd8998;
+  color: white;
+  border-color: #bd8998;
+}
+
+.quest-answer:disabled {
+  cursor: default;
+}
+
+.quest-custom {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quest-custom input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #ead4d4;
+  background: #fff;
+  color: #65414d;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: .3s;
+}
+
+.quest-custom input:focus {
+  border-color: #bd8998;
+  box-shadow: 0 0 12px #bd899833;
+}
+
+.quest-custom input::placeholder {
+  color: #ad929a;
+}
+
+.quest-custom button {
+  padding: 15px;
+  border: 0;
+  background: #bd8998;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.quest-custom button:hover {
+  background: #98566c;
+}
+
+.quest-hint {
+  font-size: 10px;
+  color: #896b75;
+  margin-top: 20px;
+}
+
+.quest-finish {
+  display: none;
+  animation: appear .8s ease;
+}
+
+.quest-finish h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  color: #98566c;
+  margin: 20px 0;
+}
+
+.quest-finish p {
+  color: #65434e;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.quest-results {
+  margin-top: 25px;
+  text-align: left;
+  padding: 20px;
+  background: #f8eeec;
+}
+
+.quest-results p {
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+/* ФИНАЛ */
+
+.final {
+  text-align: center;
+  background: #f2e4e3;
+  padding: 130px 20px;
+}
+
+.final h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px,8vw,85px);
+  font-weight: 500;
+  color: #a46b7a;
+}
+
+footer {
+  padding: 35px;
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 25px;
+  color: #925a6c;
+  background: #fffaf7;
+}
+
+/* АНИМАЦИИ */
+
+.petal {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 8;
+  animation: fall linear forwards;
+  opacity: .7;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media(max-width:700px) {
+  nav {
+    padding: 22px 6%;
+    align-items: flex-start;
+  }
+
+  .logo {
+    font-size: 29px;
+  }
+
+  .nav-links {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 70%;
+  }
+
+  .nav-links a {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  section {
+    padding: 85px 6%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 95vh;
+  }
+
+  .modal-window {
+    padding: 50px 25px 35px;
+  }
+
+  .modal-title {
+    font-size: 39px;
+  }
+
+  .modal-message {
+    font-size: 20px;
+  }
+
+  .quest-container {
+    padding: 35px 20px;
+  }
+
+  .quest-question {
+    font-size: 30px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="noise" aria-hidden="true"></div>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="orb orb-one" aria-hidden="true"></div>
-      <div class="orb orb-two" aria-hidden="true"></div>
+<nav>
+  <div class="logo">For Vika ♡</div>
 
-      <nav class="topbar" aria-label="Навигация">
-        <a class="mark" href="#top" aria-label="Наверх">V</a>
-        <button class="sound" id="soundBtn" type="button" aria-label="Включить музыку">
-          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span id="soundLabel">музыка</span>
-        </button>
-      </nav>
+  <div class="nav-links">
+    <a href="#letter">Письмо</a>
+    <a href="#compliments">Комплименты</a>
+    <a href="#quest">Мой квест ✨</a>
+  </div>
+</nav>
 
-      <div class="hero-content" id="top">
-        <p class="eyebrow"><span></span>маленькая вселенная</p>
-        <h1 id="hero-title">Вика<span>, ты — чудо</span></h1>
-        <p class="lead">Этот сайт собран из тёплых моментов, тихого счастья и той особенной искорки, которая есть только в тебе.</p>
-        <button class="primary" id="openLetter" type="button">
-          <span>Открыть письмо</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </button>
-      </div>
-
-      <div class="portrait" aria-label="Стилизованный портрет">
-        <div class="portrait-frame">
-          <div class="moon"></div>
-          <div class="flower flower-a"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="flower flower-b"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="silhouette"><div class="head"></div><div class="hair"></div><div class="neck"></div><div class="dress"></div></div>
-          <span class="spark s1">✦</span><span class="spark s2">·</span><span class="spark s3">✧</span>
-        </div>
-        <p>for my favorite person</p>
-      </div>
-
-      <a class="scroll" href="#letter" aria-label="Прокрутить вниз"><span></span>листай ниже</a>
-    </section>
-
-    <section class="letter" id="letter">
-      <div class="section-number">01</div>
-      <article>
-        <p class="kicker">немного о тебе</p>
-        <h2>В твоём присутствии мир становится <em>мягче</em>.</h2>
-        <div class="letter-grid">
-          <p>Ты умеешь делать обычные дни особенными — одной улыбкой, одним взглядом или коротким «как дела».</p>
-          <p>Пусть рядом с тобой всегда будет больше света, поддержки и людей, которые ценят тебя такой, какая ты есть.</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="qualities">
-      <div class="section-number">02</div>
-      <p class="kicker">то, что я ценю</p>
-      <div class="quality-list">
-        <button type="button"><span>01</span><strong>Твоя улыбка</strong><i>↗</i></button>
-        <button type="button"><span>02</span><strong>Твоя душа</strong><i>↗</i></button>
-        <button type="button"><span>03</span><strong>Твоя искренность</strong><i>↗</i></button>
-      </div>
-    </section>
-
-    <section class="wish">
-      <div class="wish-card">
-        <p class="kicker">на эту и все следующие даты</p>
-        <h2>Желаю тебе оставаться собой, мечтать смело и <em>быть счастливой</em>.</h2>
-        <div class="seal" aria-label="Печать с буквой В">В</div>
-      </div>
-    </section>
-
-    <section class="finale">
-      <canvas id="hearts" aria-hidden="true"></canvas>
-      <p>с любовью</p>
-      <h2>Твоя Вика</h2>
-      <button class="heart-button" id="heartButton" type="button" aria-label="Отправить любовь"><span>♥</span></button>
-      <div id="loveText" aria-live="polite"></div>
-    </section>
-  </main>
-
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
-    <div class="modal-content">
-      <span class="modal-label">для тебя</span>
-      <h2 id="modalTitle">Вика,</h2>
-      <p>ты — тот редкий человек, рядом с которым хочется остановить время и просто улыбаться.<br><br>Спасибо, что ты есть.</p>
-      <span class="modal-sign">♡</span>
-    </div>
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">A special little gift</div>
+    <h1>Вика</h1>
+    <div class="script">Этот мир немного прекраснее с тобой...</div>
+    <p class="subtitle">
+      НЕБОЛЬШОЙ САЙТ · БОЛЬШОЕ КОЛИЧЕСТВО ТЕПЛА
+    </p>
+    <a href="#letter" class="main-btn">Открыть сюрприз ♡</a>
   </div>
 
-  <script src="script.js"></script>
+  <div class="scroll">SCROLL TO DISCOVER ↓</div>
+</header>
+
+<section class="letter-section" id="letter">
+  <div class="reveal">
+    <div class="section-label">A little message for you</div>
+    <h2 class="section-title">Несколько слов для тебя</h2>
+
+    <div class="envelope">
+      <div class="envelope-icon">💌</div>
+      <h3>Для тебя, Вика</h3>
+      <p>Здесь кое-что особенное...</p>
+      <button class="main-btn" onclick="openLetter()">
+        Прочитать письмо
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="letterModal" onclick="closeOutside(event)">
+  <div class="modal-window">
+    <button class="modal-close" onclick="closeLetter()">×</button>
+
+    <div class="modal-decoration">♡</div>
+    <div class="section-label">A personal letter</div>
+    <h2 class="modal-title">Дорогая Вика...</h2>
+    <div class="modal-line"></div>
+
+    <div class="modal-message">
+      <p>Вика, знаешь, когда ты написала мне в тот вечер, я подумал что ты обычная девушка которая хочет познакомится, так ещё и 13 летняя, я не думал заводить с тобой общение в целом, но бля.... Я не знаю как тебе удалось меня переубедить в этом, ну я и не жалуюсь ес честно, я очень рад что мы с тобой обащемся, ты правда сделала мою жизнь лучше.</p>
+
+      <p>Поэтому я решил создать для тебя этот маленький уголок, в котором каждая деталь посвящена тебе.</p>
+
+      <p>Желаю тебе побольше счастливых моментов Чтобы Олечка не ставила двояки, да и в целом все учителя</p>
+
+      <p>Пусть каждый твой день будет наполнен чем-то прекрасным. Ты заслуживаешь самого хорошего! Спасибо, что ты есть</p>
+
+      <p>Да, может мы и прообщаемся недолго, ты себе найдешь намного лучше, но я хочу чтобы ты знала - я уже никогда не найду себе намного лучше чем тебя.</p>
+    </div>
+
+    <div class="modal-signature">
+      С теплом и особенным отношением ♡
+    </div>
+  </div>
+</div>
+
+<section class="compliments" id="compliments">
+  <div class="reveal">
+    <div class="section-label">Things worth remembering</div>
+    <h2 class="section-title">Ты — это...</h2>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🌷</div>
+        <h3>Красота</h3>
+        <p>Не только внешняя, но и та, что чувствуется в характере и поступках.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">✨</div>
+        <h3>Особенность</h3>
+        <p>У каждого человека есть что-то неповторимое. И у тебя тоже.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🤍</div>
+        <h3>Тепло</h3>
+        <p>То самое приятное чувство, которое остаётся после хорошего общения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quest-section" id="quest">
+  <div class="reveal">
+    <div class="section-label">A little challenge for you</div>
+    <h2 class="section-title">Квест для Вики ♡</h2>
+
+    <p class="subtitle" style="margin-bottom:40px">
+      10 ВОПРОСОВ · ТВОИ ОТВЕТЫ
+    </p>
+
+    <div class="quest-container">
+
+      <div id="questGame">
+        <div class="quest-progress">
+          <div class="quest-progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="quest-number" id="questionNumber">
+          QUESTION 01 / 10
+        </div>
+
+        <h3 class="quest-question" id="questionText"></h3>
+
+        <div class="quest-answers" id="answers"></div>
+
+        <div class="quest-custom">
+          <input
+            type="text"
+            id="customAnswer"
+            maxlength="250"
+            placeholder="Или напиши свой вариант ответа..."
+          >
+
+          <button type="button" onclick="submitCustomAnswer()">
+            Ответить ♡
+          </button>
+        </div>
+
+        <div class="quest-hint">
+          Выбери готовый ответ или напиши свой ♡
+        </div>
+      </div>
+
+      <div class="quest-finish" id="questFinish">
+        <div style="font-size:55px">🌷</div>
+
+        <h3>Ты справилась!</h3>
+
+        <p>
+          Вот и закончился наш маленький квест.<br><br>
+          Спасибо, что прошла его, Вика!<br>
+          Надеюсь, он подарил тебе несколько приятных эмоций.
+        </p>
+
+        <div class="quest-results" id="questResults"></div>
+
+        <div style="font-family:'Great Vibes',cursive;font-size:35px;color:#a66c7b;margin-top:25px">
+          Это было для тебя ♡
+        </div>
+
+        <button class="main-btn" onclick="restartQuest()">
+          Пройти ещё раз
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="reveal">
+    <div class="section-label">Just for you</div>
+    <h2>Для Вики</h2>
+
+    <div class="script">
+      С любовью к прекрасным моментам ♡
+    </div>
+
+    <p class="subtitle">
+      ПУСТЬ У ТЕБЯ ВСЕГДА БУДЕТ ПОВОД УЛЫБАТЬСЯ
+    </p>
+
+    <a href="#" class="main-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
+      В начало ↑
+    </a>
+  </div>
+</section>
+
+<footer>Made with love ♡ For Vika</footer>
+
+<script>
+
+/* ПИСЬМО */
+
+function openLetter() {
+  document.getElementById('letterModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLetter() {
+  document.getElementById('letterModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeOutside(event) {
+  if (event.target.id === 'letterModal') {
+    closeLetter();
+  }
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') closeLetter();
+});
+
+
+/* АНИМАЦИЯ ПОЯВЛЕНИЯ */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+
+/* ЛЕПЕСТКИ */
+
+function createPetal() {
+  const petal = document.createElement('div');
+
+  petal.className = 'petal';
+  petal.textContent = Math.random() > 0.5 ? '♡' : '✿';
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.fontSize = (12 + Math.random() * 15) + 'px';
+  petal.style.color = Math.random() > 0.5 ? '#d99aa8' : '#c9a5aa';
+  petal.style.animationDuration = (7 + Math.random() * 7) + 's';
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 15000);
+}
+
+setInterval(createPetal, 900);
+
+
+/* ВОПРОСЫ КВЕСТА */
+
+const questions = [
+  {
+    question: "Что тебе запомнилось больше всего за время нашего общения?",
+    answers: []
+  },
+  {
+    question: "Что способно поднять тебе настроение?",
+    answers: [
+      "Искренний комплимент 💗",
+      "Любимая музыка 🎧",
+      "Неожиданный подарок 🎁"
+    ]
+  },
+  {
+    question: "Хочешь ли ты и дальше продолжать общение? Для меня это важно",
+    answers: []
+  },
+  {
+    question: "Какой подарок запомнится надолго?",
+    answers: [
+      "Что-то сделанное своими руками",
+      "Неожиданный сюрприз",
+      "Что-то очень личное"
+    ]
+  },
+  {
+    question: "Что во мне тебе больше всего нравится?",
+    answers: []
+  },
+  {
+    question: "Какой цвет тебе больше нравится?",
+    answers: [
+      "Нежно-розовый 🌷",
+      "Белый 🤍",
+      "Чёрный 🖤"
+    ]
+  },
+  {
+    question: "Что важнее всего в людях?",
+    answers: [
+      "Честность",
+      "Чувство юмора",
+      "Забота"
+    ]
+  },
+  {
+    question: "Куда бы ты отправилась прямо сейчас?",
+    answers: [
+      "К морю 🌊",
+      "В красивый город 🏙️",
+      "В горы 🏔️"
+    ]
+  },
+  {
+    question: "Какое желание загадала бы?",
+    answers: [
+      "Больше счастливых моментов",
+      "Путешествовать по миру",
+      "Чтобы близкие были счастливы"
+    ]
+  },
+  {
+    question: "Ну что, Вика, понравился тебе этот квест?",
+    answers: [
+      "Очень! 💗",
+      "Это было мило 🥹",
+      "Хочу продолжение! ✨"
+    ]
+  }
+];
+
+let currentQuestion = 0;
+let userAnswers = [];
+
+
+/* ПОКАЗ ВОПРОСА */
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+
+  document.getElementById('questionNumber').textContent =
+    `QUESTION ${String(currentQuestion + 1).padStart(2, '0')} / 10`;
+
+  document.getElementById('questionText').textContent = q.question;
+
+  document.getElementById('progressBar').style.width =
+    (currentQuestion / questions.length * 100) + '%';
+
+  const answersContainer = document.getElementById('answers');
+  answersContainer.innerHTML = '';
+
+  const input = document.getElementById('customAnswer');
+  input.value = '';
+  input.disabled = false;
+  input.placeholder = 'Или напиши свой вариант ответа...';
+
+  document.querySelector('.quest-custom button').disabled = false;
+
+  q.answers.forEach(answer => {
+    const button = document.createElement('button');
+
+    button.className = 'quest-answer';
+    button.textContent = answer;
+    button.type = 'button';
+
+    button.addEventListener('click', () => {
+      selectAnswer(answer, button);
+    });
+
+    answersContainer.appendChild(button);
+  });
+}
+
+
+/* ВЫБОР ГОТОВОГО ОТВЕТА */
+
+function selectAnswer(answer, button) {
+  userAnswers[currentQuestion] = answer;
+
+  document.querySelectorAll('.quest-answer').forEach(btn => {
+    btn.disabled = true;
+  });
+
+  document.getElementById('customAnswer').disabled = true;
+  document.querySelector('.quest-custom button').disabled = true;
+
+  button.classList.add('selected');
+
+  nextQuestion();
+}
+
+
+/* СОБСТВЕННЫЙ ОТВЕТ */
+
+function submitCustomAnswer() {
+  const input = document.getElementById('customAnswer');
+  const answer = input.value.trim();
+
+  if (!answer) {
+    input.placeholder = 'Напиши что-нибудь сначала ♡';
+    input.focus();
+    return;
+  }
+
+  userAnswers[currentQuestion] = answer;
+
+  document.querySelectorAll('.quest-answer').forEach(btn => {
+    btn.disabled = true;
+  });
+
+  input.disabled = true;
+  document.querySelector('.quest-custom button').disabled = true;
+
+  nextQuestion();
+}
+
+
+/* ПЕРЕХОД К СЛЕДУЮЩЕМУ ВОПРОСУ */
+
+function nextQuestion() {
+  setTimeout(() => {
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+      showQuestion();
+    } else {
+      finishQuest();
+    }
+  }, 450);
+}
+
+
+/* ЗАВЕРШЕНИЕ КВЕСТА */
+
+function finishQuest() {
+  document.getElementById('questGame').style.display = 'none';
+  document.getElementById('questFinish').style.display = 'block';
+
+  document.getElementById('progressBar').style.width = '100%';
+
+  const results = document.getElementById('questResults');
+  results.innerHTML = '<h4 style="margin-bottom:15px;color:#98566c">Твои ответы ♡</h4>';
+
+  userAnswers.forEach((answer, index) => {
+    const item = document.createElement('p');
+
+    item.textContent = `${index + 1}. ${answer}`;
+
+    results.appendChild(item);
+  });
+}
+
+
+/* ПОВТОРНОЕ ПРОХОЖДЕНИЕ */
+
+function restartQuest() {
+  currentQuestion = 0;
+  userAnswers = [];
+
+  document.getElementById('questGame').style.display = 'block';
+  document.getElementById('questFinish').style.display = 'none';
+
+  showQuestion();
+}
+
+
+/* ЗАПУСК */
+
+showQuestion();
+
+</script>
+
 </body>
 </html>
